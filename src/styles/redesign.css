@@ -29,12 +29,12 @@
    HERO SECTION
    ========================================== */
 .hero-section {
-  min-height: 82vh;
+  min-height: 78vh;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
-  padding: 7.5rem 2rem 4.5rem;
+  padding: 4.5rem 2rem;
   overflow: hidden;
 }
 
