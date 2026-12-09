@@ -2,7 +2,7 @@
 // 🦌 Barra Superior Navideña con Reno Ciber-Navideño - Peko's
 ---
 
-<div id="pekos-holiday-bar" class="pekos-holiday-bar relative z-50 bg-gradient-to-r from-indigo-950 via-[#131b36] to-slate-900 border-b border-indigo-500/30 px-3 sm:px-4 py-2 text-slate-100 overflow-visible">
+<div id="pekos-holiday-bar" class="pekos-holiday-bar relative z-50 bg-holiday-bg border-b border-line px-3 sm:px-4 py-2 text-ink overflow-visible">
   <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-3 text-xs sm:text-sm relative min-h-[38px]">
     
     {/* Reno Ciber-Navideño asomándose sobre la barra */}
@@ -84,9 +84,8 @@
 
     {/* Mensaje principal */}
     <div class="flex items-center gap-2 mx-auto text-center pl-10 sm:pl-14 pr-2">
-      <span class="text-base">🎅</span>
       <span>
-        <strong class="text-cyan-300 font-bold">¡Feliz Navidad 2026!</strong> Les desea <strong class="text-white">Peko's</strong> — <span class="hidden sm:inline text-slate-300">Impulsa tu negocio este nuevo año con una web rápida y moderna</span> ✨
+        <strong class="text-brand-ink font-bold">¡Feliz Navidad 2026!</strong> Les desea <strong class="text-ink">Peko's</strong> — <span class="hidden sm:inline text-ink-secondary">Desarrollo web en Astro, React y Next.js desde Santiago</span>
       </span>
     </div>
 
@@ -94,7 +93,7 @@
     <button
       onclick="document.getElementById('pekos-holiday-bar').remove(); sessionStorage.setItem('pekos-holiday-bar-closed', 'true');"
       aria-label="Cerrar anuncio"
-      class="text-slate-400 hover:text-white transition text-lg leading-none px-1.5 flex-shrink-0"
+      class="text-ink-muted hover:text-ink transition text-lg leading-none px-1.5 flex-shrink-0"
     >
       &times;
     </button>

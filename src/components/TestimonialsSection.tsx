@@ -103,11 +103,11 @@ export default function TestimonialsSection({ limit }: { limit?: number } = {}) 
 
   if (loading) {
     return (
-      <section className="py-16 bg-gray-800/50 backdrop-blur-sm rounded-lg border border-gray-600/30">
+      <section className="py-12 bg-surface rounded-md border border-line">
         <div className="container mx-auto px-4">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-400 mx-auto"></div>
-            <p className="mt-4 text-gray-300">Cargando testimonios...</p>
+          <div className="text-left">
+            <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-brand-ink"></div>
+            <p className="mt-4 text-ink-secondary">Cargando opiniones de clientes...</p>
           </div>
         </div>
       </section>
@@ -116,13 +116,13 @@ export default function TestimonialsSection({ limit }: { limit?: number } = {}) 
 
   if (error) {
     return (
-      <section className="py-16 bg-gray-800/50 backdrop-blur-sm rounded-lg border border-gray-600/30">
+      <section className="py-12 bg-surface rounded-md border border-line">
         <div className="container mx-auto px-4">
-          <div className="text-center">
-            <p className="text-red-300">{error}</p>
+          <div className="text-left">
+            <p className="text-ink">{error}</p>
             <button
               onClick={loadTestimonials}
-              className="mt-4 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors duration-200"
+              className="mt-4 px-4 py-2 bg-brand text-ink rounded hover:bg-brand-hover transition-colors duration-200"
             >
               Reintentar
             </button>
@@ -133,32 +133,8 @@ export default function TestimonialsSection({ limit }: { limit?: number } = {}) 
   }
 
   return (
-    <section className="py-16 bg-secondary/20 backdrop-blur-sm rounded-3xl border border-accent/30">
+    <section className="py-10 bg-surface rounded-md border border-line">
       <div className="container mx-auto px-4">
-        {/* Header */}
-
-        {/* Stats */}
-        {stats && (
-          <div className="flex justify-center mb-12 px-4">
-            <div className="bg-secondary/30 backdrop-blur-sm rounded-xl shadow-lg px-3 sm:px-6 py-3 border border-accent/30 w-full max-w-3xl">
-              <div className="w-full flex items-center justify-center divide-x divide-accent/20 max-[453px]:divide-none">
-                <div className="flex-1 basis-1/3 min-w-0 text-center whitespace-nowrap px-3 max-[453px]:px-2 max-[390px]:px-1">
-                  <div className="text-xl sm:text-2xl md:text-3xl max-[453px]:text-lg max-[390px]:text-base max-[375px]:text-sm font-bold tracking-tight text-blue-400 drop-shadow-[0_0_8px_rgba(59,130,246,0.7)]">{stats.total}</div>
-                  <div className="text-[12px] sm:text-sm max-[453px]:text-[11px] max-[390px]:text-[10px] max-[375px]:text-[9.5px] text-accent/80 leading-tight">Testimonios</div>
-                </div>
-                <div className="flex-1 basis-1/3 min-w-0 text-center whitespace-nowrap px-3 max-[453px]:px-2 max-[390px]:px-1">
-                  <div className="text-xl sm:text-2xl md:text-3xl max-[453px]:text-lg max-[390px]:text-base max-[375px]:text-sm font-bold tracking-tight text-purple-400 drop-shadow-[0_0_8px_rgba(147,51,234,0.7)]">{stats.average}</div>
-                  <div className="text-[12px] sm:text-sm max-[453px]:text-[11px] max-[390px]:text-[10px] max-[375px]:text-[9.5px] text-accent/80 leading-tight">Promedio</div>
-                </div>
-                <div className="flex-1 basis-1/3 min-w-0 text-center whitespace-nowrap px-3 max-[453px]:px-2 max-[390px]:px-1">
-                  <div className="text-xl sm:text-2xl md:text-3xl max-[453px]:text-lg max-[390px]:text-base max-[375px]:text-sm font-bold tracking-tight text-pink-400 drop-shadow-[0_0_8px_rgba(236,72,153,0.7)]">{stats.fiveStarPercentage}%</div>
-                  <div className="text-[12px] sm:text-sm max-[453px]:text-[11px] max-[390px]:text-[10px] max-[375px]:text-[9.5px] text-accent/80 leading-tight">5 estrellas</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
         {/* Testimonials Grid */}
         {testimonials.length > 0 ? (
           <>
@@ -166,7 +142,7 @@ export default function TestimonialsSection({ limit }: { limit?: number } = {}) 
               {(limit ? testimonials.slice(0, limit) : testimonials).map((testimonial) => (
                 <div
                   key={testimonial.id}
-                  className="bg-secondary/30 backdrop-blur-sm rounded-2xl shadow-lg p-8 hover:shadow-2xl transition-all duration-300 border border-accent/30 hover:border-pink-400/60 hover:scale-105"
+                  className="bg-surface-alt rounded p-6 transition-colors duration-200 border border-line hover:border-brand-ink"
                 >
                   {/* Rating */}
                   <div className="flex mb-4">
@@ -182,13 +158,13 @@ export default function TestimonialsSection({ limit }: { limit?: number } = {}) 
 
                     return (
                       <p
-                        className="text-accent/90 mb-6 text-left leading-relaxed break-words max-h-52 overflow-auto transition-all duration-300"
+                        className="text-ink-secondary mb-6 text-left leading-relaxed break-words max-h-52 overflow-auto transition-all duration-300"
                         style={{ whiteSpace: 'pre-line' }}
                       >
                         "{textoMostrar}"
                         {isLong && (
                           <span
-                            className="ml-2 text-blue-300 cursor-pointer font-semibold hover:underline"
+                            className="ml-2 text-brand-ink cursor-pointer font-semibold hover:underline"
                             onClick={() => toggleExpand(testimonial.id)}
                           >
                             {isExpanded ? "Ver menos" : "Ver más"}
@@ -216,20 +192,20 @@ export default function TestimonialsSection({ limit }: { limit?: number } = {}) 
                       />
                     ) : null}
                     {/* Placeholder cuando no hay imagen o falla */}
-                    <div className={`w-12 h-12 rounded-full mr-4 bg-blue-600 flex items-center justify-center text-white font-bold text-lg border-2 border-accent/30 shadow-md ${testimonial.image_url ? 'hidden image-placeholder' : ''}`}>
+                    <div className={`w-12 h-12 rounded-full mr-4 bg-brand flex items-center justify-center text-ink font-bold text-lg border border-line ${testimonial.image_url ? 'hidden image-placeholder' : ''}`}>
                       {testimonial.name.charAt(0).toUpperCase()}
                     </div>
                     <div>
-                      <div className="font-semibold text-slate-100">
+                      <div className="font-semibold text-ink">
                         {testimonial.name}
                       </div>
                       {testimonial.position && (
-                        <div className="text-accent/70 text-sm">
+                        <div className="text-ink-muted text-sm">
                           {testimonial.position}
                         </div>
                       )}
                       {testimonial.company && (
-                        <div className="text-accent/70 text-sm">
+                        <div className="text-ink-muted text-sm">
                           {testimonial.company}
                         </div>
                       )}
@@ -239,12 +215,12 @@ export default function TestimonialsSection({ limit }: { limit?: number } = {}) 
               ))}
             </div>
             {limit && (
-              <div className="text-center mt-8">
+              <div className="text-left mt-8">
                 <a
                   href="/testimonios"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200 shadow-lg"
+                  className="inline-flex items-center px-6 py-3 bg-brand text-ink rounded hover:bg-brand-hover transition-colors duration-200"
                 >
                   Ver todos los testimonios
                   <svg
@@ -265,8 +241,8 @@ export default function TestimonialsSection({ limit }: { limit?: number } = {}) 
             )}
           </>
         ) : (
-          <div className="text-center py-10">
-            <p className="text-slate-400">
+          <div className="text-left py-8">
+            <p className="text-ink-secondary">
               Pronto publicaremos aquí las opiniones de clientes.
             </p>
           </div>

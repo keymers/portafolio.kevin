@@ -24,15 +24,13 @@ a:hover, button:hover {
     background-image: radial-gradient(circle at 50% 50%, #1a4a4d 0%, #0f3d3e 100%) !important;
 }
 
-/* Tarjeta principal con efecto escarcha */
+/* Tarjeta principal */
 .bg-secondary\/80 {
-    background-color: rgba(255, 255, 255, 0.05) !important;
-    backdrop-filter: blur(12px) !important;
+    background-color: #131f34 !important;
     border-color: var(--christmas-gold) !important;
     box-shadow: 
         0 0 20px rgba(212, 0, 0, 0.2),
-        0 0 40px rgba(47, 93, 98, 0.4),
-        inset 0 0 20px rgba(255, 255, 255, 0.1) !important;
+        0 0 40px rgba(47, 93, 98, 0.4) !important;
 }
 
 /* Bordes y acentos */
